@@ -16,6 +16,10 @@ async def main():
     await store.batch(
         [
             (
+                "DELETE FROM call_signals WHERE id IN (SELECT id FROM call_signals WHERE created_at<? LIMIT 1000)",
+                (stamp - 120_000,),
+            ),
+            (
                 "DELETE FROM verification_challenges WHERE token_hash IN (SELECT token_hash FROM verification_challenges WHERE created_at<? LIMIT 1000)",
                 (stamp - 3600_000,),
             ),

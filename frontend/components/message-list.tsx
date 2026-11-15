@@ -17,6 +17,8 @@ import {
   ArrowDown,
   Undo2,
   RotateCcw,
+  Phone,
+  Video,
 } from 'lucide-react';
 import type { Conversation, Message, User } from '@/lib/types';
 import { attachmentUrl, clockTime } from '@/lib/api';
@@ -37,6 +39,7 @@ export function MessageList({
   onJump,
   onRetry,
   onAtBottom,
+  onCall,
 }: {
   messages: Message[];
   conversation: Conversation;
@@ -52,6 +55,7 @@ export function MessageList({
   onJump: (id: number) => void;
   onRetry: (m: Message) => void;
   onAtBottom: (v: boolean) => void;
+  onCall: (kind: 'voice' | 'video') => void;
 }) {
   const scroll = useRef<HTMLDivElement>(null),
     bottom = useRef<HTMLDivElement>(null),
@@ -147,6 +151,52 @@ export function MessageList({
           </div>
         ) : null}
         {messages.map((m, index) => {
+          if (m.call_data && !m.deleted) {
+            const record = JSON.parse(m.call_data) as {
+              kind: 'voice' | 'video';
+              status: string;
+              duration: number;
+              participants?: string[];
+            };
+            if (
+              record.status === 'completed' &&
+              record.participants &&
+              !record.participants.includes(user.id)
+            )
+              record.status = 'missed';
+            return (
+              <div
+                key={m.id}
+                id={`message-${m.id}`}
+                className={`call-history ${record.status === 'missed' ? 'missed' : ''}`}
+              >
+                <span className="call-history-icon">
+                  {record.kind === 'video' ? <Video size={20} /> : <Phone size={20} />}
+                </span>
+                <div>
+                  <strong>
+                    {record.status === 'missed'
+                      ? 'Missed'
+                      : record.status === 'declined'
+                        ? 'Declined'
+                        : record.status === 'completed'
+                          ? 'Completed'
+                          : ''}{' '}
+                    {record.kind} call
+                  </strong>
+                  <small>
+                    {clockTime(m.created_at)}
+                    {record.duration > 0
+                      ? ` · ${Math.floor(record.duration / 60)}:${String(Math.floor(record.duration % 60)).padStart(2, '0')}`
+                      : ''}
+                  </small>
+                </div>
+                <button onClick={() => onCall(record.kind)} disabled={conversation.blocked}>
+                  Call again
+                </button>
+              </div>
+            );
+          }
           const mine = m.sender_id === user.id,
             author = conversation.members.find((p) => p.id === m.sender_id),
             previous = messages[index - 1],

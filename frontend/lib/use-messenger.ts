@@ -178,6 +178,7 @@ export function useMessenger(
           more = page.has_more;
         }
         if (events.length) {
+          if (events.some((e) => e.kind === 'call')) window.dispatchEvent(new Event('ripple:call'));
           if (events.some((e) => e.kind === 'profile')) onUserUpdate(await api<User>('/api/me'));
           const rows = await refreshConversations();
           const cid = active.current;
@@ -257,6 +258,7 @@ export function useMessenger(
       setStatus(navigator.onLine ? 'connecting' : 'offline');
       socket = new WebSocket(`${API.replace(/^http/, 'ws')}/ws`);
       socket.onopen = () => {
+        window.dispatchEvent(new Event('ripple:call'));
         attempt = 0;
         lastReceived = Date.now();
         setStatus('online');
@@ -266,6 +268,7 @@ export function useMessenger(
       socket.onmessage = (event) => {
         lastReceived = Date.now();
         const data = JSON.parse(event.data);
+        if (data.kind === 'call') window.dispatchEvent(new Event('ripple:call'));
         if (data.kind === 'typing' && data.user_id !== user.id) {
           const key = `${data.conversation_id}:${data.user_id}`;
           setTyping((old) => {

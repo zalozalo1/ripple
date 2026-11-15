@@ -7,6 +7,7 @@
     "typecheck": "npm --prefix frontend run typecheck",
     "test": "uv run --project backend python -m pytest backend/tests -q",
     "test:e2e": "playwright test",
+    "test:calls": "playwright test --config playwright.calls.config.ts",
     "seed": "uv run --project backend python -m backend.seed",
     "cf:local": "node scripts/cloudflare-local.mjs",
     "cf:build": "node scripts/build-cloudflare.mjs",

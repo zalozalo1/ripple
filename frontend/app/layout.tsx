@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/manrope';
 import './globals.css';
+import './calls.css';
 export const metadata: Metadata = {
   title: 'Ripple — A little closer',
   description:

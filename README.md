@@ -29,6 +29,7 @@ Optional settings: copy `backend/.env.example` to `backend/.env` and `frontend/.
 
 - Email-verified registration, login/logout, hashed cookie sessions, logout across devices, one-time recovery keys, and Gmail recovery links on both CPython and Cloudflare.
 - Private conversations and groups, user discovery, group names, admin participant controls, leaving groups, profile images, bio, privacy preferences, and blocking.
+- Voice/video calls and screen sharing for two to four people, device controls, ringing/invitations, call history, and minimized calls while messaging. See [calling and its free-only network limits](docs/CALLING.md).
 - Instant messages, optimistic sends, durable IndexedDB outbox, reconnect with backoff, event replay, deduplication, server ordering, sending/sent/delivered/seen states, typing, and online/last-active presence.
 - Reactions with optimistic updates, replies with original-message navigation, versioned edits, deletion for yourself, unsending for everyone, and forwarding text and attachments.
 - Private image/video/file/GIF/voice uploads, audio recording up to two minutes, emoji picker, drag/drop and paste, shared media, protected downloads, and HTTP range requests for playback.

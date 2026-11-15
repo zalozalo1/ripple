@@ -26,6 +26,7 @@ from pydantic import BaseModel, Field
 from backend.db import database
 from backend.security import now, token_hash, password_hash, DUMMY_PASSWORD_HASH
 from backend.realtime import hub, publish
+from backend.calls import install as install_calls
 from backend import verification
 from backend.mail import send_mail, MailDeliveryError
 
@@ -1159,6 +1160,8 @@ async def send_message(
         )
         if not original:
             raise HTTPException(404, "Original message not found")
+        if original.get("call_data"):
+            raise HTTPException(422, "Call records cannot be forwarded")
         original_membership = await member(
             store, original["conversation_id"], user["id"]
         )
@@ -1254,6 +1257,8 @@ async def edit_message(
     store=Depends(db),
 ):
     original = await visible_message(store, mid, user["id"])
+    if original.get("call_data"):
+        raise HTTPException(403, "Call history cannot be edited")
     await allow_interaction(store, original["conversation_id"], user["id"])
     if original["sender_id"] != user["id"]:
         raise HTTPException(403, "You can only edit your own messages")
@@ -1663,3 +1668,6 @@ async def websocket(ws: WebSocket):
         if not hub.sockets.get(uid):
             await store.batch([("UPDATE users SET online_until=0 WHERE id=?", (uid,))])
             await announce_presence(store, ws.scope, uid, False)
+
+
+install_calls(app, current_user, db, rate_limit)

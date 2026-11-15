@@ -24,6 +24,8 @@ The app needs no server-rendered Next.js behavior. [Static export](https://nextj
 
 ## Reliability
 
+Calling uses the same authenticated API and per-user inbox sockets for signaling, with bounded D1 rooms and ephemeral signal replay. Media goes directly between browsers. Group calls are capped at four people; no billing-enabled TURN or SFU service is configured. See [calling architecture and connectivity limitations](CALLING.md) for the full protocol, browser controls, tests, and $0 boundary.
+
 1. A message has a client-generated UUID. A unique `(sender_id, client_id)` constraint turns retries into the same logical message.
 2. A mutation and its per-user event records commit in one SQLite/D1 batch transaction. Fanout happens after commit. Transport failure never rolls back a committed message.
 3. Socket messages wake the client to drain `/api/events?after=cursor`. The cursor advances only after snapshots have been applied. Pages are ordered by monotonically increasing event/message IDs; duplicate hints are harmless.

@@ -11,6 +11,7 @@ backend/.wrangler
 data
 test-results
 test-results-cloudflare
+test-results-calls
 playwright-report
 package-lock.json
 frontend/package-lock.json

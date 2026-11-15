@@ -15,5 +15,6 @@ for (const file of [
   'recovery.py',
   'mail.py',
   'verification.py',
+  'calls.py',
 ])
   copyFileSync(path.join(root, 'backend', file), path.join(target, 'backend', file));

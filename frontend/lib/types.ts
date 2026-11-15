@@ -38,6 +38,7 @@ export type Message = {
   created_at: number;
   edited_at: number | null;
   reactions: { user_id: string; emoji: string }[];
+  call_data?: string | null;
   pending?: boolean;
   failed?: boolean;
 };

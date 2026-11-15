@@ -5,15 +5,23 @@ Deployed with explicit owner approval on **15 November 2026**:
 - **URL:** https://ripple-messenger.zalochkheidze.workers.dev
 - **Plan:** Workers Free, verified through the account settings API before and after deployment.
 - **Worker:** `ripple-messenger`
-- **D1 database:** `ripple-data` (`c1066862-16e2-4836-9b3e-6595e43a38cf`), in EEUR, with all four migrations applied.
+- **D1 database:** `ripple-data` (`c1066862-16e2-4836-9b3e-6595e43a38cf`), in EEUR, with all five migrations applied.
 - **Durable Objects:** SQLite-backed `ApiSession` and `UserInbox`.
-- **Current version:** `17d49ea6-cc4e-41ab-8852-4821035d01c2`.
+- **Current version:** `0bbde107-29ab-475e-8809-9b615a66ad6b` (calling release, 16 November 2026).
 
 The live browser verification passed real Gmail delivery to sender-owned test aliases, registration/code verification, resuming verification after refresh, HTTPS/CSP, secure cookie sessions, two-user real-time delivery, reactions, replies, editing, unsending, and authenticated attachments. Temporary verification accounts and their data were removed afterward. The local sample accounts were not uploaded. No paid plan, R2 subscription, custom domain, or DNS changes were enabled.
 
 Migration `0004_email_verification.sql` adds pending challenges and an email verification timestamp without changing existing user IDs or message history. A private pre-migration export was saved under ignored `data/`. Existing users verify at their next password sign-in; existing sessions continue working. `SMTP_PASSWORD` was uploaded as a Cloudflare secret and the temporary local credential files were removed after delivery validation. Local/backend tests cover five-attempt limits, expiry, resend replacement, replay/concurrency, failed delivery, existing users, production capture protection, and emailed password recovery.
 
 The helper remains locked by default. Future publishing commands should be used only for an owner-authorized release.
+
+## Calling release
+
+Voice/video calls, four-person group rooms, native screen/tab sharing with browser-provided audio, device switching, ringing, call history, and minimized calls were deployed on 16 November 2026. Migration `0005_calls.sql` adds the room, participant, transient signal, and history structures without altering existing messages. A private pre-migration export is in ignored `data/pre-calls-backup.sql`.
+
+The live browser suite used three freshly registered, genuinely email-verified sender-owned aliases. It passed two-way RTP/playback, voice-to-video switching with decoded remote frames, native tab sharing, minimized messaging, a signaling interruption/recovery, decline/completion history, and a three-party call that continued after its initiator left. The local Cloudflare runtime passed the same calling suite, the existing messaging/CSP browser test, and the backend smoke test. Backend tests: 27 passing; existing CPython browser tests: 7 passing. These automated checks use synthetic media devices and separate browser contexts, not multiple physical WANs or every browser/device combination.
+
+No paid Realtime TURN/SFU product or media subscription was enabled. **Direct WebRTC cannot connect through every NAT/firewall.** See [calling architecture, controls, testing, and the strict $0 limits](CALLING.md). The account remained Workers Free before and after release. Use `scripts/cleanup-call-tests.mjs` to generate an exact-identity cleanup file for the three production test actors; remove their private local credentials after successful cleanup.
 
 ## Local runtime verification
 

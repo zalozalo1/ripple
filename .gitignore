@@ -13,6 +13,7 @@ __pycache__/
 data/
 test-results/
 test-results-cloudflare/
+test-results-calls/
 playwright-report/
 *.tmp
 *.log

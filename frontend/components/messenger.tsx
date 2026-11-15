@@ -29,6 +29,8 @@ import {
   Sun,
   Moon,
   ArrowRight,
+  Phone,
+  Video,
 } from 'lucide-react';
 import { api, post, titleFor, personFor, relativeTime, clockTime, attachmentUrl } from '@/lib/api';
 import { useMessenger } from '@/lib/use-messenger';
@@ -38,6 +40,8 @@ import { Settings } from './settings';
 import { NewConversation } from './new-conversation';
 import { MessageList } from './message-list';
 import { Composer } from './composer';
+import { useCalls } from '@/lib/use-calls';
+import { CallPanel } from './call-panel';
 
 export function Messenger({
   user,
@@ -51,6 +55,7 @@ export function Messenger({
   onLogout: () => void;
 }) {
   const chat = useMessenger(user, onSessionLost, onUpdate);
+  const calls = useCalls(user);
   const [section, setSection] = useState<'chats' | 'people' | 'archived'>('chats'),
     [filter, setFilter] = useState<'all' | 'unread' | 'groups'>('all'),
     [query, setQuery] = useState(''),
@@ -525,6 +530,28 @@ export function Messenger({
                 </span>
               </button>
               <div className="chat-header-actions">
+                <IconButton
+                  label="Start voice call"
+                  disabled={active.blocked || calls.busy}
+                  onClick={() => {
+                    const room = calls.available.find((c) => c.conversation_id === active.id);
+                    if (room && !calls.call) void calls.join(room, false);
+                    else void calls.start(active.id, 'voice');
+                  }}
+                >
+                  <Phone size={20} />
+                </IconButton>
+                <IconButton
+                  label="Start video call"
+                  disabled={active.blocked || calls.busy}
+                  onClick={() => {
+                    const room = calls.available.find((c) => c.conversation_id === active.id);
+                    if (room && !calls.call) void calls.join(room, true);
+                    else void calls.start(active.id, 'video');
+                  }}
+                >
+                  <Video size={21} />
+                </IconButton>
                 <IconButton label="Search this conversation" onClick={() => setSearch(true)}>
                   <Search size={20} />
                 </IconButton>
@@ -591,6 +618,7 @@ export function Messenger({
               <span>✳</span> A little space for the big things and everything in between.
             </div>
             <MessageList
+              onCall={(kind) => void calls.start(active.id, kind)}
               key={active.id + '-history'}
               conversation={active}
               messages={chat.messages}
@@ -926,7 +954,9 @@ export function Messenger({
             void chat.refreshConversations();
           }}
           onClose={() => setSettings(false)}
-          onLogout={onLogout}
+          onLogout={() => {
+            void calls.leave().finally(onLogout);
+          }}
           dark={dark}
           setDark={setDark}
         />
@@ -986,6 +1016,7 @@ export function Messenger({
           </button>
         </div>
       )}
+      <CallPanel calls={calls} user={user} onOpenChat={chat.setActiveId} />
     </div>
   );
 }
