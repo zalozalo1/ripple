@@ -1,0 +1,74 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ripple-messenger",
+  "account_id": "b9059c509992ca476cb67ea0a13c86bd",
+  "workers_dev": true,
+  "main": ".worker/worker.py",
+  "base_dir": ".worker",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["python_workers"],
+  "find_additional_modules": true,
+  "assets": {
+    "directory": "../frontend/out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/ws"],
+    "not_found_handling": "single-page-application",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ripple-data",
+      "database_id": "c1066862-16e2-4836-9b3e-6595e43a38cf",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "INBOX", "class_name": "UserInbox" },
+      { "name": "API", "class_name": "ApiSession" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["UserInbox"] },
+    { "tag": "v2", "new_sqlite_classes": ["ApiSession"] },
+  ],
+  "vars": {
+    "APP_ENV": "production",
+    "APP_ORIGIN": "https://ripple-messenger.zalochkheidze.workers.dev",
+    "COOKIE_SECURE": "true",
+    "MAX_UPLOAD_BYTES": "2097152",
+    "MAIL_MODE": "smtp",
+    "SMTP_HOST": "smtp.gmail.com",
+    "SMTP_PORT": "465",
+    "SMTP_USER": "zalochkheidze@gmail.com",
+  },
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 },
+  "env": {
+    "local": {
+      "vars": {
+        "APP_ENV": "development",
+        "APP_ORIGIN": "http://127.0.0.1:8787",
+        "COOKIE_SECURE": "false",
+        "MAX_UPLOAD_BYTES": "2097152",
+        "MAIL_MODE": "capture",
+        "SMTP_HOST": "smtp.gmail.com",
+        "SMTP_PORT": "465",
+        "SMTP_USER": "",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ripple-data",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "INBOX", "class_name": "UserInbox" },
+          { "name": "API", "class_name": "ApiSession" },
+        ],
+      },
+    },
+  },
+}

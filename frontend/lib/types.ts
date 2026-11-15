@@ -1,0 +1,74 @@
+export type User = {
+  id: string;
+  name: string;
+  username: string;
+  color: string;
+  avatar_id: string | null;
+  bio: string;
+  online: boolean;
+  last_active: number | null;
+  email?: string;
+  email_verified?: boolean;
+  show_presence?: boolean;
+  read_receipts?: boolean;
+  notifications?: boolean;
+  sounds?: boolean;
+};
+export type Member = User & { role: string; last_read: number; last_delivered: number };
+export type Attachment = {
+  id: string;
+  name: string;
+  mime: string;
+  size: number;
+  message_id?: number;
+};
+export type Message = {
+  id: number;
+  client_id: string;
+  conversation_id: string;
+  sender_id: string;
+  text: string;
+  reply_id: number | null;
+  attachment_id: string | null;
+  attachment: Attachment | null;
+  reply: { id: number; text: string; sender_id: string; name: string; deleted: boolean } | null;
+  forwarded: boolean;
+  deleted: boolean;
+  version: number;
+  created_at: number;
+  edited_at: number | null;
+  reactions: { user_id: string; emoji: string }[];
+  pending?: boolean;
+  failed?: boolean;
+};
+export type Conversation = {
+  id: string;
+  kind: 'direct' | 'group';
+  name: string;
+  members: Member[];
+  created_by: string;
+  latest: Message | null;
+  unread: number;
+  pinned: boolean;
+  muted: boolean;
+  archived: boolean;
+  last_read: number;
+  deleted_until: number;
+  blocked: boolean;
+};
+export type QueuedMessage = {
+  cid: string;
+  client_id: string;
+  text: string;
+  reply_id?: number;
+  attachment_id?: string;
+  forward_id?: number;
+  created_at: number;
+  attachment?: Attachment;
+};
+export type ServerEvent = {
+  id: number;
+  kind: string;
+  conversation_id: string | null;
+  payload: { sender_id?: string; message_id?: number };
+};

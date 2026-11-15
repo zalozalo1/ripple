@@ -1,0 +1,16 @@
+node_modules
+frontend/node_modules
+frontend/.next
+frontend/out
+backend/.venv
+backend/.venv-workers
+backend/python_modules
+backend/.worker
+backend/.worker-dist
+backend/.wrangler
+data
+test-results
+test-results-cloudflare
+playwright-report
+package-lock.json
+frontend/package-lock.json

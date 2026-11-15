@@ -1,0 +1,24 @@
+{
+  "name": "ripple-messenger",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix frontend run build",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test": "uv run --project backend python -m pytest backend/tests -q",
+    "test:e2e": "playwright test",
+    "seed": "uv run --project backend python -m backend.seed",
+    "cf:local": "node scripts/cloudflare-local.mjs",
+    "cf:build": "node scripts/build-cloudflare.mjs",
+    "cf:migrate:local": "wrangler d1 migrations apply ripple-data --local --config backend/wrangler.jsonc --env local",
+    "cf:test": "uv run --project backend python scripts/smoke-cloudflare.py",
+    "cf:test:browser": "playwright test --config playwright.cloudflare.config.ts",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "jsonc-parser": "^3.3.1",
+    "prettier": "^3.10.1",
+    "wrangler": "^4.162.0"
+  }
+}
