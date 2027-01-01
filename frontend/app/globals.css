@@ -11,7 +11,7 @@
   --green-dark: #36553a;
   --green-tint: #eaf0e5;
   --mine: #e5eddf;
-  --rail: #283a2e;
+  --rail: #223228;
   --shadow: 0 16px 60px #263c2d16;
   --serif: Georgia, 'Times New Roman', serif;
   --font: 'DM Sans Variable', Arial, sans-serif;
@@ -29,7 +29,7 @@
   --green-dark: #bacfb0;
   --green-tint: #344735;
   --mine: #3b5139;
-  --rail: #121b15;
+  --rail: #0f1712;
   --shadow: 0 16px 60px #0005;
   color-scheme: dark;
 }
